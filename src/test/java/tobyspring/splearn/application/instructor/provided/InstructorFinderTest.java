@@ -2,7 +2,6 @@ package tobyspring.splearn.application.instructor.provided;
 
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import tobyspring.splearn.application.member.provided.MemberRegister;
@@ -13,7 +12,6 @@ import tobyspring.splearn.domain.member.MemberFixture;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
-@AutoConfigureMockMvc
 @Transactional
 @RequiredArgsConstructor
 class InstructorFinderTest {
