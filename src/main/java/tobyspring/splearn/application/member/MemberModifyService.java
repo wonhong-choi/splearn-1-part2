@@ -11,10 +11,10 @@ import tobyspring.splearn.application.member.required.EmailSender;
 import tobyspring.splearn.application.member.required.MemberRepository;
 import tobyspring.splearn.domain.member.*;
 import tobyspring.splearn.domain.shared.Email;
+import tobyspring.splearn.support.stereotype.ApplicationService;
+import tobyspring.splearn.support.stereotype.ValidatedApplicationService;
 
-@Service
-@Transactional
-@Validated
+@ValidatedApplicationService
 @RequiredArgsConstructor
 public class MemberModifyService implements MemberRegister {
     private final MemberFinder memberFinder;
