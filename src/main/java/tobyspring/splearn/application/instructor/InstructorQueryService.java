@@ -1,8 +1,6 @@
 package tobyspring.splearn.application.instructor;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import tobyspring.splearn.application.instructor.provided.InstructorFinder;
 import tobyspring.splearn.application.instructor.required.InstructorRepository;
 import tobyspring.splearn.domain.instructor.Instructor;

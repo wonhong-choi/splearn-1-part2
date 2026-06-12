@@ -1,9 +1,6 @@
 package tobyspring.splearn.application.member;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.annotation.Validated;
 import tobyspring.splearn.application.member.provided.MemberFinder;
 import tobyspring.splearn.application.member.provided.MemberRegister;
 import tobyspring.splearn.application.member.provided.MemberRegisterRequest;
@@ -11,7 +8,6 @@ import tobyspring.splearn.application.member.required.EmailSender;
 import tobyspring.splearn.application.member.required.MemberRepository;
 import tobyspring.splearn.domain.member.*;
 import tobyspring.splearn.domain.shared.Email;
-import tobyspring.splearn.support.stereotype.ApplicationService;
 import tobyspring.splearn.support.stereotype.ValidatedApplicationService;
 
 @ValidatedApplicationService

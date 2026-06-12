@@ -1,12 +1,7 @@
 package tobyspring.splearn.application.member.provided;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
-import tobyspring.splearn.SplearnTestConfiguration;
 import tobyspring.splearn.domain.member.MemberFixture;
 import tobyspring.splearn.support.stereotype.ApplicationServiceTest;
 

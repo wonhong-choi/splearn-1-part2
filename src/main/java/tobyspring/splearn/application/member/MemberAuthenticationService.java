@@ -1,9 +1,6 @@
 package tobyspring.splearn.application.member;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.annotation.Validated;
 import tobyspring.splearn.application.member.provided.LoginFailedException;
 import tobyspring.splearn.application.member.provided.MemberAuthenticator;
 import tobyspring.splearn.application.member.provided.MemberLoginRequest;
