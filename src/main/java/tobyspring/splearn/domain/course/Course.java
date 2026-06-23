@@ -6,10 +6,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.springframework.lang.Nullable;
-import tobyspring.splearn.domain.AbstractEntity;
+import org.springframework.util.StringUtils;import tobyspring.splearn.domain.AbstractEntity;
 import tobyspring.splearn.domain.instructor.Instructor;
 
-import static java.util.Objects.requireNonNull;
+import java.util.Objects;import static java.util.Objects.requireNonNull;
 import static org.springframework.util.Assert.state;
 
 @Entity
@@ -17,17 +17,14 @@ import static org.springframework.util.Assert.state;
 @ToString(callSuper = true, exclude = {})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Course extends AbstractEntity {
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne
     Instructor instructor;
 
-    @Column(nullable = false, length = 100)
     String title;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
     CourseStatus status;
 
-    @OneToOne(optional = false, cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne
     CourseDetail detail;
 
     public Course(Instructor instructor, String title, @Nullable String description) {
@@ -42,6 +39,7 @@ public class Course extends AbstractEntity {
 
     public void submitForReview() {
         state(status == CourseStatus.DRAFT, "DRAFT 상태가 아닙니다");
+        state(StringUtils.hasText(detail.getDescription()), "강의 소개가 등록되지 않았습니다");
 
         this.status = CourseStatus.IN_REVIEW;
     }
@@ -66,5 +64,10 @@ public class Course extends AbstractEntity {
 
     public void ensurePublished() {
         state(status == CourseStatus.PUBLISHED, "PUBLISHED 상태가 아닙니다");
+    }
+
+    public void updateInfo(CourseUpdateInfo updateInfo) {
+        this.title = Objects.requireNonNull(updateInfo.title());
+        this.detail.updateInfo(updateInfo);
     }
 }

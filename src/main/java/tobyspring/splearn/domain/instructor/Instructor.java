@@ -17,11 +17,9 @@ import static tobyspring.splearn.domain.instructor.InstructorStatus.PENDING;
 @ToString(callSuper = true, exclude = "member")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Instructor extends AbstractEntity {
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     Member member;
 
-    @Enumerated(EnumType.STRING)
-    @Column(length = 20)
     InstructorStatus status;
 
     public static Instructor apply(Member member) {
