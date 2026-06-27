@@ -8,7 +8,6 @@ import lombok.ToString;
 import tobyspring.splearn.domain.AbstractEntity;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 @Entity
 @Getter

@@ -1,15 +1,20 @@
 package tobyspring.splearn.domain.course;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.springframework.lang.Nullable;
-import org.springframework.util.StringUtils;import tobyspring.splearn.domain.AbstractEntity;
+import org.springframework.util.StringUtils;
+import tobyspring.splearn.domain.AbstractEntity;
 import tobyspring.splearn.domain.instructor.Instructor;
 
-import java.util.Objects;import static java.util.Objects.requireNonNull;
+import java.util.Objects;
+
+import static java.util.Objects.requireNonNull;
 import static org.springframework.util.Assert.state;
 
 @Entity

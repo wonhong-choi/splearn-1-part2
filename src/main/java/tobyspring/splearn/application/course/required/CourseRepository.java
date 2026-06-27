@@ -1,6 +1,5 @@
 package tobyspring.splearn.application.course.required;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.Repository;
 import tobyspring.splearn.domain.course.Course;
 import tobyspring.splearn.domain.instructor.Instructor;
@@ -20,4 +19,6 @@ public interface CourseRepository extends Repository<Course, Long> {
     }
 
     List<Course> findByInstructorId(Long instructorId);
+
+    Optional<Course> findByInstructorAndTitle(Instructor instructor, String title);
 }
