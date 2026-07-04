@@ -2,9 +2,7 @@ package tobyspring.splearn.application.enrollment.required;
 
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import tobyspring.splearn.application.member.required.MemberRepository;
 import tobyspring.splearn.domain.course.Course;
 import tobyspring.splearn.domain.enrollment.Enrollment;
 import tobyspring.splearn.domain.member.Member;
@@ -18,8 +16,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @RequiredArgsConstructor
 class EnrollmentRepositoryTest extends BaseRepositoryTest {
     final EnrollmentRepository enrollmentRepository;
-    @Autowired
-    private MemberRepository memberRepository;
 
     @Test
     void saveAndFindId() {
