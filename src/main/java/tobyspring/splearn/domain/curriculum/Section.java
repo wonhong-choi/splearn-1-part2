@@ -8,12 +8,13 @@ import lombok.ToString;
 import tobyspring.splearn.domain.AbstractEntity;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 @Entity
 @Getter
-@ToString(callSuper = true, exclude = {})
+@ToString(callSuper = true, exclude = {"curriculum", "lessons"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Section extends AbstractEntity {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
@@ -23,7 +24,12 @@ public class Section extends AbstractEntity {
     private String title;
 
     @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Getter(AccessLevel.NONE)
     private List<Lesson> lessons = new ArrayList<>();
+
+    public List<Lesson> getLessons() {
+        return Collections.unmodifiableList(lessons);
+    }
 
     Section(Curriculum curriculum, String title) {
         this.curriculum = curriculum;
@@ -44,5 +50,21 @@ public class Section extends AbstractEntity {
 
     void updateLessonTitle(int lessonIndex, String title) {
         this.lessons.get(lessonIndex).updateTitle(title);
+    }
+
+    Lesson removeLesson(int lessonIndex) {
+        return this.lessons.remove(lessonIndex);
+    }
+
+    void moveAllLessonsTo(Section target, int insertIndex) {
+        while(!this.lessons.isEmpty()) {
+            target.addLesson(insertIndex++, this.lessons.getFirst());
+            this.lessons.removeFirst();
+        }
+    }
+
+    void addLesson(int insertIndex, Lesson lesson) {
+        lesson.moveTo(this);
+        this.lessons.add(insertIndex, lesson);
     }
 }
