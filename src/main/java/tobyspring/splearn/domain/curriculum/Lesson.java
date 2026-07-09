@@ -1,8 +1,6 @@
 package tobyspring.splearn.domain.curriculum;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -17,10 +15,9 @@ import java.util.Objects;
 @ToString(callSuper = true, exclude = {"section"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Lesson extends AbstractEntity {
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @ManyToOne
     private Section section;
 
-    @Column(length = 200)
     private String title;
 
     Lesson(Section section, String title) {

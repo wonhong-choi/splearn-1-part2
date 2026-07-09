@@ -109,6 +109,42 @@
         </attributes>
     </entity>
 
+    <entity class="tobyspring.splearn.domain.curriculum.Curriculum">
+        <attributes>
+            <one-to-one name="course" optional="false" fetch="LAZY"/>
+            <one-to-many name="sections" mapped-by="curriculum">
+                <order-column name="section_order"/>
+                <cascade>
+                    <cascade-all/>
+                </cascade>
+            </one-to-many>
+        </attributes>
+    </entity>
+
+    <entity class="tobyspring.splearn.domain.curriculum.Section">
+        <attributes>
+            <basic name="title">
+                <column name="title" length="200"/>
+            </basic>
+            <many-to-one name="curriculum" optional="false" fetch="LAZY"/>
+            <one-to-many name="lessons" mapped-by="section">
+                <order-column name="lesson_order"/>
+                <cascade>
+                    <cascade-all/>
+                </cascade>
+            </one-to-many>
+        </attributes>
+    </entity>
+
+    <entity class="tobyspring.splearn.domain.curriculum.Lesson">
+        <attributes>
+            <basic name="title">
+                <column name="title" length="200"/>
+            </basic>
+            <many-to-one name="section" optional="false" fetch="LAZY"/>
+        </attributes>
+    </entity>
+
     <embeddable class="tobyspring.splearn.domain.member.Profile">
         <attributes>
             <basic name="address">
