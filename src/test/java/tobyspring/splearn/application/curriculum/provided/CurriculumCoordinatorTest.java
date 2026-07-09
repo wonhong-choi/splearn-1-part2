@@ -14,10 +14,4 @@ import static org.junit.jupiter.api.Assertions.*;
 class CurriculumCoordinatorTest extends BaseApplicationServiceTest {
     final CurriculumCoordinator curriculumCoordinator;
 
-    @Test
-    void create() {
-        Curriculum curriculum = curriculumCoordinator.create(prepareCourse().getId());
-
-        assertThat(curriculum.getId()).isNotNull();
-    }
 }

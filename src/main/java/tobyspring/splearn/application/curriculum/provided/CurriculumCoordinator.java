@@ -1,10 +1,10 @@
 package tobyspring.splearn.application.curriculum.provided;
 
+import tobyspring.splearn.application.course.required.CurriculumCreator;
 import tobyspring.splearn.domain.curriculum.Curriculum;
 import tobyspring.splearn.domain.curriculum.InvalidCurriculumException;
 
-public interface CurriculumCoordinator {
-    Curriculum create(Long courseId);
+public interface CurriculumCoordinator extends CurriculumCreator {
 
     Curriculum addSection(Long curriculumId, String title);
 

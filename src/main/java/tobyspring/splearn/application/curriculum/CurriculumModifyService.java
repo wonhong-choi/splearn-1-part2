@@ -10,8 +10,6 @@ import tobyspring.splearn.domain.curriculum.Curriculum;
 import tobyspring.splearn.domain.curriculum.InvalidCurriculumException;
 import tobyspring.splearn.support.stereotype.ApplicationService;
 
-import java.util.Objects;
-
 @ApplicationService
 @RequiredArgsConstructor
 public class CurriculumModifyService implements CurriculumCoordinator {
@@ -20,12 +18,10 @@ public class CurriculumModifyService implements CurriculumCoordinator {
     private final CourseFinder courseFinder;
 
     @Override
-    public Curriculum create(Long courseId) {
-        Course course = courseFinder.find(Objects.requireNonNull(courseId));
-
+    public Long createCurriculum(Course course) {
         Curriculum curriculum = new Curriculum(course);
 
-        return curriculumRepository.save(curriculum);
+        return curriculumRepository.save(curriculum).getId();
     }
 
     @Override
@@ -108,4 +104,6 @@ public class CurriculumModifyService implements CurriculumCoordinator {
 
         return curriculum;
     }
+
+
 }
