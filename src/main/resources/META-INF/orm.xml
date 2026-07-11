@@ -111,13 +111,13 @@
 
     <entity class="tobyspring.splearn.domain.curriculum.Curriculum">
         <attributes>
-            <one-to-one name="course" optional="false" fetch="LAZY"/>
             <one-to-many name="sections" mapped-by="curriculum">
                 <order-column name="section_order"/>
                 <cascade>
                     <cascade-all/>
                 </cascade>
             </one-to-many>
+            <one-to-one name="course" optional="false" fetch="LAZY"/>
         </attributes>
     </entity>
 

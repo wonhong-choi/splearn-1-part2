@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import tobyspring.splearn.application.course.required.CourseRepository;
 import tobyspring.splearn.domain.course.Course;
 import tobyspring.splearn.domain.course.CourseFixture;
+import tobyspring.splearn.domain.curriculum.Curriculum;
 import tobyspring.splearn.support.exception.ValidationException;
 import tobyspring.splearn.support.stereotype.ApplicationServiceTest;
 import tobyspring.splearn.support.test.BaseApplicationServiceTest;
@@ -17,6 +18,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class CourseValidatorTest extends BaseApplicationServiceTest {
     final CourseValidator courseValidator;
     final CourseRepository courseRepository;
+    final CoursePublisher coursePublisher;
 
     @Test
     void titleDuplicationForCreate() {
@@ -55,8 +57,30 @@ class CourseValidatorTest extends BaseApplicationServiceTest {
         // title 변경하는데 중복 발생 - FAIL
         assertThatThrownBy(() ->
                 courseValidator.validateForUpdate(course1_1, CourseFixture.createCourseInfoUpdateRequest(course1_2.getTitle())))
-                .isInstanceOfSatisfying(ValidationException.class, e-> {
+                .isInstanceOfSatisfying(ValidationException.class, e -> {
                     assertThat(e.getErrors()).hasSize(1);
                 });
     }
+
+    @Test
+    void submitForReviewFailInvalidCurriculum() {
+        Course course = prepareCourse();
+        Curriculum curriculum = prepareCurriculumSectionsAndLessons(course);
+        curriculum.removeLesson(2, 0);
+
+        assertThatThrownBy(() -> coursePublisher.submitForReview(course.getId()))
+                .isInstanceOf(ValidationException.class);
+    }
+
+    @Test
+    void publishFailInvalidCurriculum() {
+        Course course = prepareCourse();
+        Curriculum curriculum = prepareCurriculumSectionsAndLessons(course);
+        coursePublisher.submitForReview(course.getId());
+        curriculum.removeLesson(2, 0);
+
+        assertThatThrownBy(() -> coursePublisher.publish(course.getId()))
+                .isInstanceOf(ValidationException.class);
+    }
+
 }

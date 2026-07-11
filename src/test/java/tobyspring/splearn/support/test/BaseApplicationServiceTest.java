@@ -2,12 +2,14 @@ package tobyspring.splearn.support.test;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import tobyspring.splearn.application.course.provided.CourseCreator;
+import tobyspring.splearn.application.curriculum.provided.CurriculumFinder;
 import tobyspring.splearn.application.enrollment.provided.EnrollRequest;
 import tobyspring.splearn.application.enrollment.provided.Enroller;
 import tobyspring.splearn.application.instructor.provided.InstructorApplication;
 import tobyspring.splearn.application.member.provided.MemberRegister;
 import tobyspring.splearn.domain.course.Course;
 import tobyspring.splearn.domain.course.CourseFixture;
+import tobyspring.splearn.domain.curriculum.Curriculum;
 import tobyspring.splearn.domain.enrollment.Enrollment;
 import tobyspring.splearn.domain.instructor.Instructor;
 import tobyspring.splearn.domain.instructor.InstructorFixture;
@@ -29,6 +31,9 @@ public class BaseApplicationServiceTest {
     @Autowired
     Enroller enroller;
 
+    @Autowired
+    CurriculumFinder curriculumFinder;
+
     protected Member member;
 
     protected Instructor instructor;
@@ -36,6 +41,8 @@ public class BaseApplicationServiceTest {
     protected Course course;
 
     protected Enrollment enrollment;
+
+    protected Curriculum curriculum;
 
     protected Instructor prepareInstructor() {
         prepareActiveMember();
@@ -78,4 +85,29 @@ public class BaseApplicationServiceTest {
         this.enrollment = enroller.enroll(new EnrollRequest(member.getId(), course.getId()));
         return this.enrollment;
     }
+
+    protected Curriculum prepareCurriculumSectionsAndLessons(Course course) {
+        Curriculum curriculum = curriculumFinder.findByCourse(course.getId());
+
+        curriculum.addSection("S1");
+        curriculum.addLesson(0, "L1");
+        curriculum.addLesson(0, "L2");
+        curriculum.addSection("S2");
+        curriculum.addLesson(1, "L3");
+        curriculum.addLesson(1, "L4");
+        curriculum.addSection("S3");
+        curriculum.addLesson(2, "L5");
+
+        this.curriculum = curriculum;
+
+        return this.curriculum;
+    }
+
+    protected Course prepareCourseWithCurriculum() {
+        prepareCourse();
+        prepareCurriculumSectionsAndLessons(course);
+
+        return this.course;
+    }
+
 }

@@ -7,7 +7,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import org.springframework.util.Assert;
 import tobyspring.splearn.domain.AbstractEntity;
 import tobyspring.splearn.domain.course.Course;
 

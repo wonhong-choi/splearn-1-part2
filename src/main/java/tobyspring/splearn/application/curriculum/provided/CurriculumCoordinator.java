@@ -1,10 +1,10 @@
 package tobyspring.splearn.application.curriculum.provided;
 
 import tobyspring.splearn.application.course.required.CurriculumCreator;
+import tobyspring.splearn.application.course.required.CurriculumValidator;
 import tobyspring.splearn.domain.curriculum.Curriculum;
-import tobyspring.splearn.domain.curriculum.InvalidCurriculumException;
 
-public interface CurriculumCoordinator extends CurriculumCreator {
+public interface CurriculumCoordinator extends CurriculumCreator, CurriculumValidator {
 
     Curriculum addSection(Long curriculumId, String title);
 
@@ -21,6 +21,4 @@ public interface CurriculumCoordinator extends CurriculumCreator {
     Curriculum removeSection(Long curriculumId, int sectionIndex);
 
     Curriculum moveLesson(Long curriculumId, int fromSectionIndex, int fromLessonIndex, int toSectionIndex, int toLessonIndex);
-
-    Curriculum validate(Long curriculumId) throws InvalidCurriculumException;
 }

@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import tobyspring.splearn.application.course.provided.*;
 import tobyspring.splearn.application.course.required.CourseRepository;
 import tobyspring.splearn.application.course.required.CurriculumCreator;
-import tobyspring.splearn.application.curriculum.provided.CurriculumCoordinator;
 import tobyspring.splearn.application.instructor.provided.InstructorFinder;
 import tobyspring.splearn.domain.course.Course;
 import tobyspring.splearn.domain.instructor.Instructor;
